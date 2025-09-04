@@ -1,0 +1,41 @@
+# the build result is consistent with ubuntu x86
+Starting >>> joint_limits
+Starting >>> ros2_control_test_assets
+Starting >>> controller_manager_msgs
+Finished <<< ros2_control_test_assets [0.21s]
+Finished <<< joint_limits [0.37s]
+Starting >>> hardware_interface
+Finished <<< hardware_interface [0.36s]
+Starting >>> controller_interface
+Starting >>> hardware_interface_testing
+Starting >>> transmission_interface
+Finished <<< hardware_interface_testing [0.31s]
+Finished <<< transmission_interface [0.36s]
+Finished <<< controller_interface [0.49s]
+Finished <<< controller_manager_msgs [1.29s]
+Starting >>> controller_manager
+--- stderr: controller_manager
+/usr/lib/python3/dist-packages/setuptools/_distutils/cmd.py:90: SetuptoolsDeprecationWarning: setup.py install is deprecated.
+!!
+
+        ********************************************************************************
+        Please avoid running ``setup.py`` directly.
+        Instead, use pypa/build, pypa/installer or other
+        standards-based tools.
+
+        See https://blog.ganssle.io/articles/2021/10/setup-py-deprecated.html for details.
+        ********************************************************************************
+
+!!
+  self.initialize_options()
+---
+Finished <<< controller_manager [1.52s]
+Starting >>> ros2controlcli
+Starting >>> rqt_controller_manager
+Finished <<< ros2controlcli [3.83s]
+Starting >>> ros2_control
+Finished <<< rqt_controller_manager [3.84s]
+Finished <<< ros2_control [0.18s]
+
+Summary: 11 packages finished [7.12s]
+  1 package had stderr output: controller_manager
