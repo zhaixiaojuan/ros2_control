@@ -44,11 +44,25 @@ if(BUILD_TESTING)
   target_link_libraries(test_controller_interface
     controller_interface
   )
+  if(CMAKE_SYSTEM_PROCESSOR STREQUAL "loongarch64")
+    target_link_options(test_controller_interface PRIVATE
+      "LINKER:--no-as-needed"
+      "LINKER:-latomic"
+      "LINKER:--as-needed"
+    )
+  endif()
 
   ament_add_gmock(test_controller_with_options test/test_controller_with_options.cpp)
   target_link_libraries(test_controller_with_options
     controller_interface
   )
+  if(CMAKE_SYSTEM_PROCESSOR STREQUAL "loongarch64")
+    target_link_options(test_controller_with_options PRIVATE
+      "LINKER:--no-as-needed"
+      "LINKER:-latomic"
+      "LINKER:--as-needed"
+    )
+  endif()
   target_compile_definitions(
     test_controller_with_options
     PRIVATE PARAMETERS_FILE_PATH="${CMAKE_CURRENT_LIST_DIR}/test/")
@@ -58,6 +72,13 @@ if(BUILD_TESTING)
     controller_interface
     hardware_interface::hardware_interface
   )
+  if(CMAKE_SYSTEM_PROCESSOR STREQUAL "loongarch64")
+    target_link_options(test_chainable_controller_interface PRIVATE
+      "LINKER:--no-as-needed"
+      "LINKER:-latomic"
+      "LINKER:--as-needed"
+    )
+  endif()
 
   ament_add_gmock(test_semantic_component_interface test/test_semantic_component_interface.cpp)
   target_link_libraries(test_semantic_component_interface

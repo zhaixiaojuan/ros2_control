@@ -47,6 +47,13 @@ if(BUILD_TESTING)
                         rclcpp_lifecycle::rclcpp_lifecycle
                         ros2_control_test_assets::ros2_control_test_assets
                         ${lifecycle_msgs_TARGETS})
+  if(CMAKE_SYSTEM_PROCESSOR STREQUAL "loongarch64")
+    target_link_options(test_resource_manager PRIVATE
+      "LINKER:--no-as-needed"
+      "LINKER:-latomic"
+      "LINKER:--as-needed"
+    )
+  endif()
 
   ament_add_gmock(test_resource_manager_prepare_perform_switch test/test_resource_manager_prepare_perform_switch.cpp)
   target_link_libraries(test_resource_manager_prepare_perform_switch
@@ -54,7 +61,13 @@ if(BUILD_TESTING)
                         rclcpp_lifecycle::rclcpp_lifecycle
                         ros2_control_test_assets::ros2_control_test_assets
                         ${lifecycle_msgs_TARGETS})
-
+  if(CMAKE_SYSTEM_PROCESSOR STREQUAL "loongarch64")
+    target_link_options(test_resource_manager_prepare_perform_switch PRIVATE
+      "LINKER:--no-as-needed"
+      "LINKER:-latomic"
+      "LINKER:--as-needed"
+    )
+  endif()
 endif()
 
 ament_export_dependencies(${THIS_PACKAGE_INCLUDE_DEPENDS})

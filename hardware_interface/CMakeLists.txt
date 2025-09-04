@@ -83,6 +83,11 @@ if(BUILD_TESTING)
 
   ament_add_gmock(test_joint_handle test/test_handle.cpp)
   target_link_libraries(test_joint_handle hardware_interface rcpputils::rcpputils)
+  target_link_options(test_joint_handle PRIVATE
+    "LINKER:--no-as-needed"
+    "LINKER:-latomic"
+    "LINKER:--as-needed"
+  )
 
   # Test helper methods
   ament_add_gmock(test_helpers test/test_helpers.cpp)
@@ -91,15 +96,35 @@ if(BUILD_TESTING)
   # Test lexical casts methods
   ament_add_gtest(test_lexical_casts test/test_lexical_casts.cpp)
   target_link_libraries(test_lexical_casts hardware_interface)
+  target_link_options(test_lexical_casts PRIVATE
+    "LINKER:--no-as-needed"
+    "LINKER:-latomic"
+    "LINKER:--as-needed"
+  )
 
   ament_add_gmock(test_component_interfaces test/test_component_interfaces.cpp)
   target_link_libraries(test_component_interfaces hardware_interface ros2_control_test_assets::ros2_control_test_assets)
+  target_link_options(test_component_interfaces PRIVATE
+    "LINKER:--no-as-needed"
+    "LINKER:-latomic"
+    "LINKER:--as-needed"
+  )
 
   ament_add_gmock(test_component_interfaces_custom_export test/test_component_interfaces_custom_export.cpp)
   target_link_libraries(test_component_interfaces_custom_export hardware_interface ros2_control_test_assets::ros2_control_test_assets)
+  target_link_options(test_component_interfaces_custom_export PRIVATE
+    "LINKER:--no-as-needed"
+    "LINKER:-latomic"
+    "LINKER:--as-needed"
+  )
 
   ament_add_gmock(test_component_parser test/test_component_parser.cpp)
   target_link_libraries(test_component_parser hardware_interface ros2_control_test_assets::ros2_control_test_assets)
+  target_link_options(test_component_parser PRIVATE
+    "LINKER:--no-as-needed"
+    "LINKER:-latomic"
+    "LINKER:--as-needed"
+ )
 
   add_library(test_hardware_components SHARED
   test/test_hardware_components/test_single_joint_actuator.cpp
@@ -119,6 +144,11 @@ if(BUILD_TESTING)
   ament_add_gmock(test_generic_system test/mock_components/test_generic_system.cpp)
   target_include_directories(test_generic_system PRIVATE include)
   target_link_libraries(test_generic_system hardware_interface ros2_control_test_assets::ros2_control_test_assets)
+  target_link_options(test_generic_system PRIVATE
+    "LINKER:--no-as-needed"
+    "LINKER:-latomic"
+    "LINKER:--as-needed"
+ )
 endif()
 
 install(
